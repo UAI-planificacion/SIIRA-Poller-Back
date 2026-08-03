@@ -1,0 +1,21 @@
+{
+	"name"            : "siira-poller-back",
+	"version"         : "1.0.0",
+	"description"     : "SIIRA course registration high-speed polling backend",
+	"main"            : "dist/server.js",
+	"scripts"         : {
+		"build" : "tsc",
+		"start" : "node dist/server.js",
+		"dev"   : "tsx watch src/server.ts"
+	},
+	"dependencies"    : {
+		"dotenv"  : "^16.4.5",
+		"fastify" : "^4.28.1",
+		"ioredis" : "^5.4.1"
+	},
+	"devDependencies" : {
+		"@types/node" : "^20.14.9",
+		"tsx"         : "^4.16.0",
+		"typescript"  : "^5.5.2"
+	}
+}
