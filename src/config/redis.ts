@@ -1,13 +1,17 @@
 import { Redis } from "ioredis";
+
 import * as dotenv from "dotenv";
 
+
 dotenv.config();
+
 
 const tlsConfig = process.env.REDIS_TLS === "true"
 	? {
 		servername	: process.env.REDIS_HOST
 	}
 	: undefined;
+
 
 const redisOptions = {
 	host					: process.env.REDIS_HOST,
@@ -22,12 +26,15 @@ const redisOptions = {
 	}
 };
 
+
 export const redis = new Redis( redisOptions );
+
 
 redis.on( "connect", () => {
 	console.log( "Redis client connected successfully." );
-} );
+});
+
 
 redis.on( "error", ( error ) => {
 	console.error( "Redis client error:", error );
-} );
+});
