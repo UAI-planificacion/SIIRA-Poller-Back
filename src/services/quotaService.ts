@@ -1,21 +1,22 @@
 import { redis } from "../config/redis";
 
-export interface SectionQuotaResponse {
-	sectionId	: string;
+export interface SessionQuotaResponse {
+	sessionId	: string;
 	quota		: number;
 }
 
-export const getSectionQuota = async (
-    sectionId: string
-): Promise<SectionQuotaResponse | null> => {
-	const rawQuota = await redis.get( `section:quota:${sectionId}` );
+export const getSessionQuota = async (
+	sessionId: string
+): Promise<SessionQuotaResponse | null> => {
+	const rawQuota = await redis.get( `session:quota:${sessionId}` );
 
 	if ( rawQuota === null ) {
 		return null;
 	}
 
 	return {
-		sectionId	: sectionId,
+		sessionId	: sessionId,
 		quota		: Number( rawQuota )
 	};
 };
+
