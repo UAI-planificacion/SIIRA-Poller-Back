@@ -4,7 +4,7 @@ const app   = buildApp();
 const port  = Number( process.env.PORT || "4000" );
 
 
-const start = async () => {
+( async () => {
 	try {
 		await app.listen({
 			port	: port,
@@ -15,6 +15,4 @@ const start = async () => {
 		app.log.error( error );
 		process.exit( 1 );
 	}
-};
-
-start();
+})();
